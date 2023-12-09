@@ -256,6 +256,66 @@ OK
  * **\<inactivity_timeout\>** millis until device will go into deep sleep
  * **\<deep_sleep_period\>** millis device will spend in deep sleep
 
+## AT+LORARX
+
+Start LoRa RX in continuous mode. Stopped using ```AT+STOPRX``` command.
+
+### Command
+
+```
+AT+LORARX=<frequency>,<bandwidth>,<spreading factor>,<coding rate>,<syncword>,<preamble length>,<gain>,<ldo>,<crc>,<explicit header>,<length>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<frequency\>** frequency to start RX on. In hz
+ * **\<bandwidth\>** LoRa bandwidth. In hz. Supported values: 7800, 10400, 15600, 20800, 31250, 41700, 62500, 125000, 250000, 500000
+ * **\<spreading factor\>** LoRa spreading factor. Supported values: 6,7,8,9,10,11,12
+ * **\<coding rate\>** LoRa coding rate. Supported values: 5,6,7,8. Used only when receiving in the ```implicit header``` mode
+ * **\<syncword\>** LoRa syncword. 1 byte
+ * **\<preamble length\>** LoRa preamble length. 2 bytes
+ * **\<gain\>** LoRa gain. Supported values: 1,2,3,4,5,6,0. "0" is for automatic gain (AGC).
+ * **\<ldo\>** Low Data Rate optimisation. Should be used only if transmitter is using it. "0" - auto, "1" - ON, "2" - OFF
+ * **\<crc\>** Enable or disable CRC in the ```implicit header``` mode. "0" - disable. "1" - enable.
+ * **\<explicit header\>** Controls ```implicit header``` mode. "1" - use explicit coming from transmitter. "0" - use implicit header. In the implicit header mode, coding rate, crc and length parameters are required
+ * **\<length\>** Length of the message. Used in the ```implicit header``` mode. Max 255.
+
+## AT+LORACADRX
+
+Start LoRa RX in CAD mode. Device will detect preamble in CAD mode and switch to RX mode. Once reception completes, device will switch to CAD mode again. This mode is used to optimize power consumption during RX.
+
+### Command
+
+```
+AT+LORACADRX=<frequency>,<bandwidth>,<spreading factor>,<coding rate>,<syncword>,<preamble length>,<gain>,<ldo>,<crc>,<explicit header>,<length>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<frequency\>** frequency to start RX on. In hz
+ * **\<bandwidth\>** LoRa bandwidth. In hz. Supported values: 7800, 10400, 15600, 20800, 31250, 41700, 62500, 125000, 250000, 500000
+ * **\<spreading factor\>** LoRa spreading factor. Supported values: 6,7,8,9,10,11,12
+ * **\<coding rate\>** LoRa coding rate. Supported values: 5,6,7,8. Used only when receiving in the ```implicit header``` mode
+ * **\<syncword\>** LoRa syncword. 1 byte
+ * **\<preamble length\>** LoRa preamble length. 2 bytes
+ * **\<gain\>** LoRa gain. Supported values: 1,2,3,4,5,6,0. "0" is for automatic gain (AGC).
+ * **\<ldo\>** Low Data Rate optimisation. Should be used only if transmitter is using it. "0" - auto, "1" - ON, "2" - OFF
+ * **\<crc\>** Enable or disable CRC in the ```implicit header``` mode. "0" - disable. "1" - enable.
+ * **\<explicit header\>** Controls ```implicit header``` mode. "1" - use explicit coming from transmitter. "0" - use implicit header. In the implicit header mode, coding rate, crc and length parameters are required
+ * **\<length\>** Length of the message. Used in the ```implicit header``` mode. Max 255.
+
 
 
 
