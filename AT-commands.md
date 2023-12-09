@@ -335,7 +335,7 @@ OK
 ### Parameters
 
  * **\<message\>** hexadecimal string of data to send. Maximum message length is 255 bytes
- * **\<frequency\>** frequency to start RX on. In hz
+ * **\<frequency\>** frequency to use for TX. In hz
  * **\<bandwidth\>** LoRa bandwidth. In hz. Supported values: 7800, 10400, 15600, 20800, 31250, 41700, 62500, 125000, 250000, 500000
  * **\<spreading factor\>** LoRa spreading factor. Supported values: 6,7,8,9,10,11,12
  * **\<coding rate\>** LoRa coding rate. Supported values: 5,6,7,8.
@@ -377,6 +377,37 @@ OK
  * **\<crc\>** Enable or disable CRC. "0" - disable. "1" - enable.
  * **\<RX bandwidth\>** bandwidth for receiver to look for a signal
  * **\<RX AFC bandwidth\>** bandwidth for automatic frequency control. Should be slightly more than RX bandwidth
+
+## AT+FSKTX
+
+Send data using FSK protocol.
+
+### Command
+
+```
+AT+FSKTX=<message>,<frequency>,<bit rate>,<frequency deviation>,<preamble>,<syncword>,<encoding>,<data shaping>,<crc>,<RX bandwidth>,<RX AFC bandwidth>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<message\>** hexadecimal string of data to send. Maximum message length is 255 bytes
+ * **\<frequency\>** frequency to use for TX. In hz
+ * **\<bit rate\>** Bit rate in baud. Supported values: from 1200 to 300000.
+ * **\<frequency deviation\>** Frequency deviation for FSK modulation
+ * **\< preamble\>** Preamble
+ * **\<syncword\>** Syncword. 1 byte
+ * **\<encoding\>** "0" - NRZ, "1" - Manchester, "2" - Scrambled.
+ * **\<data shaping\>** "0" - no shaping, "1" - BT 1.0, "2" - BT 0.5, "3" - BT 0.3.
+ * **\<crc\>** Enable or disable CRC. "0" - disable. "1" - enable.
+ * **\<power\>** power in dbm. Supported values: from -2 to 20.
+ * **\<ocp\>** Over current protection. If "0" specified, then use implicit value. Supported values: from 45mA to 240mA.
+ * **\<pin\>** Pin to use for TX. "0" - PIN_RFO, "1" - PIN_BOOST.
 
 
 
