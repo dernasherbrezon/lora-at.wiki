@@ -235,6 +235,28 @@ OK
 
  * **\<server address\>** server's bluetooth address. If empty, then connection to bluetooth server is disabled
 
+## AT+DSCONFIG
+
+Configure deep sleep mode. This command will configure deep sleep mode. After inactivity_timeout millis device will go into deep sleep mode. After deep_sleep_period millis device will wake up, connect to bluetooth server (if configured) for any RX requests. If none, then it will go to sleep again. If there any, then it will start LoRa rx and periodically send frames to server. Going into deep sleep mode will automatically turn display off. If empty, then it will turn deep sleep mode OFF.
+
+### Command
+
+```
+AT+DSCONFIG=<inactivity_timeout>,<deep_sleep_period>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<inactivity_timeout\>** millis until device will go into deep sleep
+ * **\<deep_sleep_period\>** millis device will spend in deep sleep
+
+
 
 
 
