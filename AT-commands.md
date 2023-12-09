@@ -316,6 +316,38 @@ OK
  * **\<explicit header\>** Controls ```implicit header``` mode. "1" - use explicit coming from transmitter. "0" - use implicit header. In the implicit header mode, coding rate, crc and length parameters are required
  * **\<length\>** Length of the message. Used in the ```implicit header``` mode. Max 255.
 
+## AT+LORATX
+
+Send data using LoRa protocol.
+
+### Command
+
+```
+AT+LORATX=<message>,<frequency>,<bandwidth>,<spreading factor>,<coding rate>,<syncword>,<preamble length>,<ldo>,<crc>,<explicit header>,<length>,<power>,<ocp>,<pin>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<frequency\>** frequency to start RX on. In hz
+ * **\<bandwidth\>** LoRa bandwidth. In hz. Supported values: 7800, 10400, 15600, 20800, 31250, 41700, 62500, 125000, 250000, 500000
+ * **\<spreading factor\>** LoRa spreading factor. Supported values: 6,7,8,9,10,11,12
+ * **\<coding rate\>** LoRa coding rate. Supported values: 5,6,7,8.
+ * **\<syncword\>** LoRa syncword. 1 byte
+ * **\<preamble length\>** LoRa preamble length. 2 bytes
+ * **\<ldo\>** Low Data Rate optimisation. Should be used only if transmitter is using it. "0" - auto, "1" - ON, "2" - OFF
+ * **\<crc\>** Enable or disable CRC. "0" - disable. "1" - enable.
+ * **\<explicit header\>** Controls ```implicit header``` mode. "1" - send header explicitly in each packet. "0" - assume client knows the header parameters.
+ * **\<length\>** Length of the message. Used in the ```implicit header``` mode. Max 255.
+ * **\<power\>** LoRa power in dbm. Supported values: from -2 to 20.
+ * **\<ocp\>** Over current protection. If "0" specified, then use implicit value. Supported values: from 45mA to 240mA.
+ * **\<pin\>** Pin to use for TX. "0" - PIN_RFO, "1" - PIN_BOOST.
+
 
 
 
