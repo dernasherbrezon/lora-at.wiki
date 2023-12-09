@@ -169,7 +169,7 @@ OK
 
 ### Parameters
 
- * **\< frequency\>** frequency in hz
+ * **\<frequency\>** frequency in hz
 
 ## AT+MAXFREQ?
 
@@ -178,7 +178,7 @@ Get maximum supported frequency. Configured at compile time via ```idf.py menuco
 ### Command
 
 ```
-AT+MINFREQ?
+AT+MAXFREQ?
 ```
 
 ### Response
@@ -190,7 +190,51 @@ OK
 
 ### Parameters
 
- * **\< frequency\>** frequency in hz
+ * **\<frequency\>** frequency in hz
+
+## AT+BLUETOOTH?
+
+Get bluetooth configuration
+
+### Command
+
+```
+AT+BLUETOOTH?
+```
+
+### Response
+
+```
+[Server: <server address>]
+LoraAt: <esp address>
+OK
+```
+
+### Parameters
+
+ * **\<server address\>** returned only if connection to bluetooth server is configured
+ * **\< esp address\>** bluetooth address of current ESP32 device
+
+## AT+BLUETOOTH
+
+Set bluetooth server address. The command will also trigger connection. Address is saved only on successful connection.
+
+### Command
+
+```
+AT+BLUETOOTH=<server address>
+```
+
+### Response
+
+```
+OK
+```
+
+### Parameters
+
+ * **\<server address\>** server's bluetooth address. If empty, then connection to bluetooth server is disabled
+
 
 
 
