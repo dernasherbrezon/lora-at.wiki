@@ -148,7 +148,7 @@ OK
 
 ### Parameters
 
- * **\<unix time\>** unix time. For example: 1696714181
+ * **\<unix time\>** unix time in **milliseconds**. For example: 1703760413119
 
 ## AT+MINFREQ?
 
