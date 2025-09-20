@@ -385,7 +385,7 @@ Send data using FSK protocol.
 ### Command
 
 ```
-AT+FSKTX=<message>,<frequency>,<bit rate>,<frequency deviation>,<preamble>,<syncword>,<encoding>,<data shaping>,<crc>,<RX bandwidth>,<RX AFC bandwidth>
+AT+FSKTX=<message>,<frequency>,<bit rate>,<frequency deviation>,<preamble>,<syncword>,<encoding>,<data shaping>,<crc>,<power>,<OCP>,< pin>
 ```
 
 ### Response
